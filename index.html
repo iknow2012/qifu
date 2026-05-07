@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>同学考试祝福墙 · 九科全A祈福站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fff9ed 0%, #ffe6c9 100%);
+            font-family: 'Segoe UI', 'Poppins', 'Noto Sans CJK SC', 'Roboto', system-ui, -apple-system, 'Microsoft YaHei', sans-serif;
+            padding: 30px 24px 50px;
+            min-height: 100vh;
+        }
+
+        /* 主容器 */
+        .bless-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* 头部祝福区 */
+        .hero {
+            text-align: center;
+            margin-bottom: 45px;
+            position: relative;
+        }
+        .hero h1 {
+            font-size: 2.6rem;
+            background: linear-gradient(135deg, #e25822, #ffa500, #f4c542);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 5px rgba(255,165,0,0.2);
+            font-weight: 800;
+        }
+        .hero .sub {
+            font-size: 1rem;
+            color: #b45a2b;
+            background: #fff0da;
+            display: inline-block;
+            padding: 6px 22px;
+            border-radius: 50px;
+            margin-top: 12px;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            font-weight: 500;
+        }
+        .hero .slogan {
+            margin-top: 14px;
+            font-size: 1.1rem;
+            color: #d2691a;
+            font-weight: bold;
+            background: #ffefdb;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 6px 20px;
+            border-radius: 60px;
+            box-shadow: inset 0 1px 3px #fff0bf, 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        /* 卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 28px;
+            margin: 20px 0 30px;
+        }
+
+        /* 学科卡片 */
+        .subject-card {
+            background: rgba(255, 251, 240, 0.95);
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            box-shadow: 0 18px 32px -12px rgba(139, 69, 19, 0.2), inset 0 1px 0 rgba(255,255,210,0.8);
+            padding: 24px 18px 26px;
+            transition: all 0.25s ease;
+            border: 1px solid #ffdfaa;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .subject-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 28px 38px -16px #ac6d3e40;
+            border-color: #ffcd94;
+            background: #fffff5;
+        }
+
+        /* 学科标题区 */
+        .subject-icon {
+            font-size: 3.2rem;
+            background: #fff1e0;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 14px rgba(160, 80, 20, 0.15);
+        }
+        .subject-name {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #c9622c, #ec9a3c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 8px 0 6px;
+            letter-spacing: 1px;
+        }
+        .subject-name small {
+            font-size: 0.8rem;
+            background: none;
+            color: #c96f2c;
+            font-weight: 500;
+        }
+
+        /* 祝福语区域 */
+        .bless-area {
+            background: #fef6ea;
+            border-radius: 40px;
+            padding: 18px 12px;
+            margin: 18px 0 16px;
+            width: 100%;
+            min-height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            border: 1px solid #ffe2b5;
+            box-shadow: inset 0 1px 4px #ffe1b5, 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .bless-text {
+            font-size: 1.08rem;
+            font-weight: 600;
+            color: #a74b1a;
+            line-height: 1.45;
+            word-break: break-word;
+            transition: transform 0.15s;
+        }
+
+        /* 刷新按钮 */
+        .btn-refresh {
+            background: #ffddb0;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            color: #b1490b;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.15s;
+            margin-top: 4px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            font-family: inherit;
+        }
+        .btn-refresh:hover {
+            background: #ffcd93;
+            transform: scale(0.97);
+            color: #8c3b08;
+        }
+        .btn-refresh:active {
+            transform: scale(0.95);
+        }
+
+        /* 全局刷新按钮 */
+        .global-actions {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0 15px;
+        }
+        .btn-global {
+            background: #f5bc70;
+            border: none;
+            padding: 12px 34px;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #412000;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 14px rgba(0, 0, 0, 0.1);
+            font-family: inherit;
+        }
+        .btn-global:active {
+            transform: translateY(2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 页脚 */
+        .footer-note {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px dashed #f0ca91;
+            color: #bf7a3a;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .footer-note p {
+            margin: 6px 0;
+        }
+        .heartbeat {
+            display: inline-block;
+            animation: pulse 1.2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1);}
+            50% { transform: scale(1.08);}
+            100% { transform: scale(1);}
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 20px 16px 40px;
+            }
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .subject-name {
+                font-size: 1.4rem;
+            }
+            .bless-text {
+                font-size: 0.96rem;
+            }
+            .card-grid {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="bless-wrapper">
+    <div class="hero">
+        <h1>📚 同学，考试全A祈福站 ✨</h1>
+        <div class="sub">💪 九科专属好运 · 为你加满buff 💪</div>
+        <div class="slogan">🎯 作文满分 · 实验全对 · 科科高分 🎯</div>
+    </div>
+
+    <!-- 卡片区域 (九个学科：语文、数学、英语、科学、地理、历史、道法、作文、实验) -->
+    <div class="card-grid" id="cardGrid"></div>
+
+    <!-- 全局好运按钮 -->
+    <div class="global-actions">
+        <button class="btn-global" id="refreshAllBtn">🌟 全员好运 · 刷新全部祝福 🌟</button>
+    </div>
+
+    <div class="footer-note">
+        <p>✨ 乾坤未定，你我皆是黑马 ✨</p>
+        <p>❤️ 致我最棒的同学们：愿你合上笔盖的那一刻，有着战士收刀入鞘般的骄傲 ❤️</p>
+        <p>⭐ 点击学科卡片上的「换祝福」或「全员好运」，每一份祈愿都会为你加分 ⭐</p>
+    </div>
+</div>
+
+<script>
+    // ----------------------------------------------
+    // 各学科专属祝福语词库 (新增：作文 & 实验)
+    // 总共九门：语文、数学、英语、科学、地理、历史、道法、作文、实验
+    // ----------------------------------------------
+    const SUBJECT_BLESSINGS = {
+        "语文": [
+            "📖 文思泉涌，下笔如有神，作文直冲一类文！",
+            "✍️ 古诗文默写全对，文言文翻译精准满分。",
+            "🎋 阅读理解满分表达，现代文解析行云流水。",
+            "📚 语言文字运用无错漏，语文单科创佳绩。",
+            "🌸 妙笔生花，素材信手拈来，分数130+！",
+            "✨ 语感爆棚，文学类文本鉴赏拿满分。",
+            "🍀 作文立意新颖，卷面如诗，阅卷老师狂喜加分。"
+        ],
+        "数学": [
+            "🧮 计算零失误，选择填空全对，基础分拿满！",
+            "📐 几何辅助线一秒看穿，压轴大题思路清晰。",
+            "📊 函数难题迎刃而解，导数解析一步到位。",
+            "🎯 解题逻辑满分，步骤分一分不丢。",
+            "💡 公式运用如行云流水，圆锥曲线满分拿下。",
+            "⚡ 数学思维开挂，考场速度快准狠。",
+            "🏆 压轴题完美拆解，数学直冲140+！"
+        ],
+        "英语": [
+            "🇬🇧 单词拼写全对，语法填空无懈可击。",
+            "🎧 听力耳聪目明，每一处细节都捕捉准确。",
+            "📖 阅读理解满分率100%，七选五全中！",
+            "✉️ 作文金句频出，高级句型引爆高分。",
+            "🔤 完形填空逻辑通透，语感王者附体。",
+            "🌟 英语语感爆发，所有题目一遍过。",
+            "💬 非谓语动词、从句考点全拿捏，分数飞升。"
+        ],
+        "科学": [
+            "🔬 物理公式运用娴熟，力学电学一网打尽。",
+            "🧪 化学方程式配平快准，实验探究拿满分。",
+            "🌿 生物核心概念清晰，光合呼吸轻松得分。",
+            "⚛️ 科学推理严谨，多选题全部正确。",
+            "💎 自然科综合能力拉满，科学高分稳拿。",
+            "🧫 实验设计、数据分析无可挑剔，科学得A+。",
+            "🔭 天文地理理化生融会贯通，考卷尽在掌握。"
+        ],
+        "地理": [
+            "🌏 经纬网定位如神，气候类型不混淆。",
+            "🗺️ 地形地貌记忆超清，区位分析头头是道。",
+            "🌊 洋流大气环流全搞懂，自然地理拿满分。",
+            "⛰️ 人文地理答题点全面，综合题一分不扣。",
+            "📍 地理选择题全对，读图能力王者级别。",
+            "🏞️ 区域地理烂熟于心，高分轻松到手。",
+            "🗾 以图析文，地理素养爆发，成绩冲顶。"
+        ],
+        "历史": [
+            "🏛️ 年代尺清晰如流，重要事件倒背如流。",
+            "📜 中外历史脉络通透，论述题满分模版。",
+            "🎖️ 材料解析稳准狠，史料实证信手拈来。",
+            "📖 选择题避开陷阱，大题条理清晰踩分全。",
+            "⚔️ 历史小论文新颖深刻，史实观点双佳。",
+            "🏯 古今对比拿捏到位，历史等级考A+。",
+            "⏳ 时间轴大师，每一道大题都能惊艳阅卷。"
+        ],
+        "道法": [
+            "⚖️ 法治观念牢固，法律条文运用精准满分。",
+            "🧠 核心素养扎实，材料分析全面高屋建瓴。",
+            "🏅 道德与法治主观题得高分，立意深刻。",
+            "📝 辨析题逻辑严谨，价值导向契合评分标准。",
+            "🌟 时政结合完美，道法选择题零失误。",
+            "🕊️ 思想品德与法治双优，考场稳定输出。",
+            "📌 案例剖析一针见血，道德法治分数独占鳌头。"
+        ],
+        // ========= 新增：作文 =========
+        "作文": [
+            "✍️ 灵感迸发，下笔如有神，作文直击满分！",
+            "📝 结构清晰，论点深刻，阅卷老师眼前一亮。",
+            "✨ 金句频出，文采斐然，考场写出范文级作品。",
+            "📖 素材运用炉火纯青，立意高远独占鳌头。",
+            "🎯 记叙文真情动人，议论文逻辑严密，双卡双待！",
+            "💡 无论命题作文还是材料作文，皆游刃有余。",
+            "🏆 作文55+，语文总分狂飙，一举成名。"
+        ],
+        // ========= 新增：实验（理化生实验操作 / 科学实验考试） =========
+        "实验": [
+            "🔬 实验步骤行云流水，操作规范零失误。",
+            "⚗️ 器材使用娴熟，数据记录精准无误。",
+            "🧪 实验现象明显，结论推导严谨满分。",
+            "📊 实验设计合理，误差分析透彻，考官频频点头。",
+            "🔭 理化生实验全A，动手能力王者级别。",
+            "🎯 每一个操作都符合评分细则，实验报告完美。",
+            "💎 实验考试超常发挥，满分轻松收入囊中。"
+        ]
+    };
+
+    // 学科完整配置（显示名称、图标、key）—— 共九门
+    const subjectsList = [
+        { display: "语文", icon: "📜", key: "语文" },
+        { display: "数学", icon: "🧮", key: "数学" },
+        { display: "英语", icon: "🇬🇧", key: "英语" },
+        { display: "科学", icon: "🔬", key: "科学" },
+        { display: "地理", icon: "🌏", key: "地理" },
+        { display: "历史", icon: "🏛️", key: "历史" },
+        { display: "道法", icon: "⚖️", key: "道法", sub: "道德与法治" },
+        { display: "作文", icon: "✍️", key: "作文" },
+        { display: "实验", icon: "🧪", key: "实验" }
+    ];
+
+    // 辅助函数：随机获取学科的一条祝福 (基于学科key)
+    function getRandomBlessing(subjectKey) {
+        const blessingsArray = SUBJECT_BLESSINGS[subjectKey];
+        if (!blessingsArray || blessingsArray.length === 0) {
+            return "✨ 超常发挥，高分上岸 ✨";  // fallback
+        }
+        const randomIndex = Math.floor(Math.random() * blessingsArray.length);
+        return blessingsArray[randomIndex];
+    }
+
+    // 存储每个卡片当前的祝福文本元素和刷新按钮对应关系
+    // 为了动态刷新单个学科，使用DOM操作
+    function buildCardGrid() {
+        const grid = document.getElementById('cardGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        
+        subjectsList.forEach(sub => {
+            const card = document.createElement('div');
+            card.className = 'subject-card';
+            
+            // 学科图标区域
+            const iconDiv = document.createElement('div');
+            iconDiv.className = 'subject-icon';
+            iconDiv.innerText = sub.icon;
+            
+            // 学科名区域 (道法额外加小字，作文/实验保持干净)
+            const nameDiv = document.createElement('div');
+            nameDiv.className = 'subject-name';
+            if (sub.display === "道法") {
+                nameDiv.innerHTML = `道法 <small>· 道德与法治</small>`;
+            } else {
+                nameDiv.innerText = sub.display;
+            }
+            
+            // 祝福语区域 (动态)
+            const blessContainer = document.createElement('div');
+            blessContainer.className = 'bless-area';
+            const blessTextP = document.createElement('p');
+            blessTextP.className = 'bless-text';
+            const initialBlessing = getRandomBlessing(sub.key);
+            blessTextP.innerText = initialBlessing;
+            blessContainer.appendChild(blessTextP);
+            
+            // 刷新按钮
+            const refreshBtn = document.createElement('button');
+            refreshBtn.className = 'btn-refresh';
+            refreshBtn.innerHTML = '🔄 换一句祝福';
+            
+            // 将各个部分组合
+            card.appendChild(iconDiv);
+            card.appendChild(nameDiv);
+            card.appendChild(blessContainer);
+            card.appendChild(refreshBtn);
+            
+            // 绑定单卡刷新事件 (更新这个卡片的祝福语)
+            refreshBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const newBless = getRandomBlessing(sub.key);
+                blessTextP.innerText = newBless;
+                // 添加微小动画 (优雅反馈)
+                blessContainer.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    blessContainer.style.transform = '';
+                }, 120);
+                // 触感反馈（轻震可选）
+                if (window.navigator && window.navigator.vibrate) {
+                    window.navigator.vibrate(20);
+                }
+            });
+            
+            grid.appendChild(card);
+        });
+    }
+    
+    // 刷新所有学科的祝福语（全员好运）
+    function refreshAllBlessings() {
+        const cards = document.querySelectorAll('.subject-card');
+        // 学科顺序与 subjectsList 一致，利用索引获取对应的学科key
+        cards.forEach((card, idx) => {
+            if (idx >= subjectsList.length) return;
+            const subjectKey = subjectsList[idx].key;
+            const newBlessing = getRandomBlessing(subjectKey);
+            const blessTextElem = card.querySelector('.bless-text');
+            const blessArea = card.querySelector('.bless-area');
+            if (blessTextElem) {
+                blessTextElem.innerText = newBlessing;
+                if (blessArea) {
+                    blessArea.style.transform = 'scale(0.97)';
+                    setTimeout(() => {
+                        if(blessArea) blessArea.style.transform = '';
+                    }, 130);
+                }
+            }
+        });
+        // 全局按钮轻弹效果
+        const globalBtn = document.getElementById('refreshAllBtn');
+        if(globalBtn) {
+            globalBtn.style.transform = 'scale(0.96)';
+            setTimeout(() => { if(globalBtn) globalBtn.style.transform = ''; }, 150);
+        }
+        if (window.navigator && window.navigator.vibrate) {
+            window.navigator.vibrate(30);
+        }
+    }
+    
+    // 为每个学科卡片增加额外互动彩蛋(轻度装饰)
+    function addMinorInteractions() {
+        console.log("%c✨ 九科全开！作文&实验双buff为你护航 ✨", "color: #ff8800; font-size: 16px; font-weight: bold;");
+    }
+    
+    // 初始化页面，构建卡片并绑定全局刷新事件
+    function init() {
+        buildCardGrid();
+        addMinorInteractions();
+        const refreshAllBtn = document.getElementById('refreshAllBtn');
+        if (refreshAllBtn) {
+            refreshAllBtn.addEventListener('click', refreshAllBlessings);
+        }
+        // 动态标题闪亮效果
+        const heroTitle = document.querySelector('.hero h1');
+        if (heroTitle) {
+            heroTitle.style.transition = 'text-shadow 0.3s';
+            setInterval(() => {
+                heroTitle.style.textShadow = '0 0 6px rgba(255,165,0,0.6)';
+                setTimeout(() => { heroTitle.style.textShadow = '0 2px 5px rgba(255,165,0,0.2)'; }, 400);
+            }, 2500);
+        }
+    }
+    
+    // 启动所有
+    init();
+</script>
+</body>
+</html>
